@@ -4,25 +4,28 @@ Este projeto é uma aplicação web que apresenta uma visualização interativa 
 
 Originalmente concebido como um trabalho acadêmico para a manipulação de dados via API, o projeto evoluiu para uma aplicação web completa, utilizando o Django para gerenciar o backend e fornecer os dados a um frontend moderno e responsivo.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-* **Mapa Interativo do Brasil:** Um mapa vetorial (SVG) onde cada estado é um elemento clicável.
-* **Visualização de Dados por Estado:** Ao clicar em um estado, um painel exibe os dados atualizados de desemprego e inflação para aquela localidade.
-* **Painel Informativo:** Uma seção de texto que explica a importância dos indicadores econômicos abordados no projeto.
+* **Mapa em escala de cor:** cada estado é pintado conforme o indicador escolhido (desemprego ou inflação), com legenda e marcador da média do Brasil.
+* **Painel do estado:** mostra os dois indicadores e a diferença em relação ao Brasil.
+* **Ranking:** lista dos 27 estados, ligada ao mapa (passar o mouse ou clicar em um destaca o outro).
+* **Teclado e links:** os estados podem ser escolhidos com Tab e Enter, e o endereço guarda a seleção (`/#RJ`).
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias
 
-### **Backend**
-* **Python:** Linguagem principal para a lógica do servidor.
-* **Django:** Framework utilizado para criar o servidor web e a API interna que fornece os dados ao frontend.
+* **Backend:** Python e Django. A busca no IBGE fica em `api/ibge.py`, com cache de 1 hora.
+* **Frontend:** HTML, CSS e JavaScript puro, fonte Archivo hospedada localmente.
 
-### **Frontend**
-* **HTML5:** Estrutura semântica da página.
-* **CSS3:** Estilização da interface, utilizando Flexbox para layouts e design responsivo.
-* **JavaScript (Vanilla):** Manipulação dinâmica do DOM e consumo dos dados da API com `fetch`.
+### Rotas
 
-### **Automação**
-* **Script Batch (.bat):** Um script foi criado para automatizar todo o processo de configuração em ambiente Windows: criação do ambiente virtual, instalação de dependências e inicialização do servidor.
+* `GET /api/indicadores/`: todos os estados de uma vez (usada pelo mapa).
+* `GET /indicadores/<UF>/`: um estado só.
+
+### Testes
+
+```
+python manage.py test api
+```
 
 ## 🚀 Como Executar
 
@@ -36,6 +39,6 @@ Originalmente concebido como um trabalho acadêmico para a manipulação de dado
     * Iniciar o servidor Django.
 5.  Após alguns segundos, o seu navegador padrão será aberto automaticamente na página do projeto: `http://127.0.0.1:8000/`.
 
-## 📊 Fonte dos Dados
+## Fonte dos Dados
 
-Todos os indicadores econômicos são obtidos em tempo real através da **API de Agregados do SIDRA**, fornecida e mantida pelo **IBGE** (Instituto Brasileiro de Geografia e Estatística).
+Os dados vêm da API de agregados do IBGE (SIDRA): taxa de desocupação (tabela 4093) e IPCA mensal (tabela 7060). O IPCA é medido em 16 áreas, então cada estado usa a área mais próxima, e o painel avisa quando for outra. Se o IBGE estiver fora do ar, a inflação usa a amostra de março/2025 em `data/` e a página avisa.
