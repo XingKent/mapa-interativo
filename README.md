@@ -1,4 +1,4 @@
-# 🗺️ Mapa Interativo de Indicadores Econômicos do Brasil
+# Mapa Interativo de Indicadores Econômicos do Brasil
 
 Este projeto é uma aplicação web que apresenta uma visualização interativa dos principais indicadores econômicos, como **inflação** e **taxa de desemprego**, para cada estado do Brasil. O objetivo é oferecer uma interface clara e dinâmica para que o usuário possa explorar e entender as nuances econômicas regionais do país de forma simples e direta.
 
@@ -27,7 +27,7 @@ Originalmente concebido como um trabalho acadêmico para a manipulação de dado
 python manage.py test api
 ```
 
-## 🚀 Como Executar
+## Como Executar
 
 1.  Clone este repositório para a sua máquina local.
 2.  Navegue até a pasta raiz do projeto.
